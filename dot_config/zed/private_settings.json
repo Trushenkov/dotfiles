@@ -7,7 +7,6 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  //BASE
   "diff_view_style": "unified",
   "indent_guides": {
     "enabled": false,
@@ -72,25 +71,25 @@
   //THEME
   "theme": {
     "mode": "dark",
-    "light": "JetBrains Light",
-    "dark": "VSCode Dark Modern",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha - No Italics",
   },
   "icon_theme": {
-    "mode": "dark",
-    "light": "Material Icon Theme",
+    "mode": "light",
+    "light": "Colored Zed Icons Theme Dark",
     "dark": "Material Icon Theme",
   },
 
   //EDITOR
   "buffer_line_height": "comfortable",
-  "buffer_font_size": 16.0,
+  "buffer_font_size": 17.0,
   "buffer_font_family": "JetBrains Mono",
 
   //UI
   "ui_font_family": "JetBrains Mono",
   "ui_font_size": 16.0,
   "minimap": {
-    "show": "never",
+    "show": "auto",
   },
 
   //PANELS
@@ -103,6 +102,7 @@
     "button": false,
   },
   "project_panel": {
+    "hide_gitignore": false,
     "git_status_indicator": true,
     "bold_folder_labels": true,
     "diagnostic_badges": true,
@@ -122,6 +122,10 @@
   },
   "search": {
     "button": false,
+  },
+  "file_finder": {
+    "modal_max_width": "small",
+    "include_ignored": "all",
   },
   "debugger": {
     "button": false,

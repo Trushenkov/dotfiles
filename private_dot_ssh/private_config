@@ -3,3 +3,8 @@ Host github.com
   IdentitiesOnly yes
   AddKeysToAgent yes
   UseKeychain yes
+Host gitlab.it-soft.pro
+  HostName 192.168.110.3
+  User git
+  IdentityFile ~/.ssh/id_rsa
+  IdentitiesOnly yes
