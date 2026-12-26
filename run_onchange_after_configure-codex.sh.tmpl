@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Хеш AGENTS.md: скрипт перезапустится, если AGENTS.md изменится
+# {{ include "dot_codex/AGENTS.md" | sha256sum }}
+
+CODEX_DIR="$HOME/.codex"
+CONFIG_PATH="$CODEX_DIR/config.toml"
+mkdir -p "$CODEX_DIR"
+
+TMP_CONFIG=$(mktemp)
+
+{
+  echo 'approval_policy = "on-request"'
+  echo 'sandbox_mode = "workspace-write"'
+  echo ""
+} > "$TMP_CONFIG"
+
+if [ -f "$CONFIG_PATH" ]; then
+  # Удаляем старые дубликаты, если они были, и сохраняем остальной конфиг
+  grep -Ev '^(approval_policy|sandbox_mode)[[:space:]]*=' "$CONFIG_PATH" | sed '/./,$!d' >> "$TMP_CONFIG" || true
+  if ! grep -q '^\[sandbox_workspace_write\]' "$CONFIG_PATH"; then
+    printf '\n[sandbox_workspace_write]\nnetwork_access = false\n' >> "$TMP_CONFIG"
+  fi
+else
+  printf '[sandbox_workspace_write]\nnetwork_access = false\n' >> "$TMP_CONFIG"
+fi
+
+mv "$TMP_CONFIG" "$CONFIG_PATH"

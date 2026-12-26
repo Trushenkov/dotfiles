@@ -1,0 +1,26 @@
+# Запрет Python
+prefix_rule(pattern = ["python"], decision = "forbidden", justification = "Python execution is strictly forbidden.")
+prefix_rule(pattern = ["python3"], decision = "forbidden", justification = "Python execution is strictly forbidden.")
+prefix_rule(pattern = ["py"], decision = "forbidden", justification = "Python execution is strictly forbidden.")
+prefix_rule(pattern = ["pip"], decision = "forbidden", justification = "Pip execution is strictly forbidden.")
+prefix_rule(pattern = ["pip3"], decision = "forbidden", justification = "Pip execution is strictly forbidden.")
+
+# Запрет сети
+prefix_rule(pattern = ["curl"], decision = "forbidden", justification = "Network requests from shell are forbidden.")
+prefix_rule(pattern = ["wget"], decision = "forbidden", justification = "Network requests from shell are forbidden.")
+
+# Жёсткий запрет любых мутирующих операций Git (разрешены только status/diff/log/show)
+prefix_rule(pattern = ["git", "push"], decision = "forbidden", justification = "User handles all git pushes manually.")
+prefix_rule(pattern = ["git", "commit"], decision = "forbidden", justification = "User handles all git commits manually.")
+prefix_rule(pattern = ["git", "add"], decision = "forbidden", justification = "User handles git staging manually.")
+prefix_rule(pattern = ["git", "reset"], decision = "forbidden", justification = "Git state mutation is forbidden.")
+prefix_rule(pattern = ["git", "checkout"], decision = "forbidden", justification = "Git branch/file checkout is forbidden.")
+prefix_rule(pattern = ["git", "switch"], decision = "forbidden", justification = "Git branch switching is forbidden.")
+prefix_rule(pattern = ["git", "restore"], decision = "forbidden", justification = "Git restore is forbidden.")
+prefix_rule(pattern = ["git", "merge"], decision = "forbidden", justification = "Git merge is forbidden.")
+prefix_rule(pattern = ["git", "rebase"], decision = "forbidden", justification = "Git rebase is forbidden.")
+prefix_rule(pattern = ["git", "cherry-pick"], decision = "forbidden", justification = "Git cherry-pick is forbidden.")
+prefix_rule(pattern = ["git", "stash"], decision = "forbidden", justification = "Git stash is forbidden.")
+prefix_rule(pattern = ["git", "tag"], decision = "forbidden", justification = "Git tag is forbidden.")
+prefix_rule(pattern = ["git", "clean"], decision = "forbidden", justification = "Git clean is forbidden.")
+prefix_rule(pattern = ["git", "remote"], decision = "forbidden", justification = "Git remote modification is forbidden.")
